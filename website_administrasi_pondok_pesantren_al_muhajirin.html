@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pondok Pesantren Al-Muhajirin — Pegagan, Palimanan, Cirebon</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['Amiri', 'serif'],
+          },
+          colors: {
+            emeraldDeep: '#064e3b',
+            emeraldMid: '#047857',
+            goldSoft: '#d4af37',
+            goldLight: '#fef3c7',
+            cream: '#f8faf8',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .islamic-pattern {
+      background-color: #064e3b;
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      #receipt-modal { position: static !important; background: transparent !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-700 selection:text-white">
+  <!-- Notifikasi Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-emerald-950 px-4 py-3 text-sm font-medium text-amber-100 shadow-xl border border-amber-400/40 no-print"></div>
+
+  <!-- Top Bar Portal Pesantren -->
+  <div class="bg-emerald-950 text-emerald-100 text-[11px] no-print">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <span class="font-arabic text-sm text-amber-300">الْمَعْهَدُ السَّلَفِيُّ الْمُهَاجِرِيْنَ</span>
+        <span class="hidden sm:inline text-emerald-400">|</span>
+        <span class="hidden sm:inline">Jl. Dr. Setia Budi RT.004 RW.004, Pegagan, Palimanan, Cirebon 45161</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="rounded bg-emerald-900 px-2 py-0.5 text-amber-200 font-semibold">Edisi 1447 H</span>
+        <a href="#ppdb" class="hover:text-amber-300 font-semibold">PPDB Online</a>
+        <button type="button" id="admin-toggle-top" onclick="toggleAdminAuth()" class="rounded bg-amber-400 px-2.5 py-0.5 font-bold text-emerald-950 hover:bg-amber-300">
+          Login Pengurus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigasi Utama -->
+  <header class="sticky top-0 z-40 border-b border-emerald-900/10 bg-white/95 shadow-sm backdrop-blur no-print">
+        <div class="leading-tight">
+          <span class="block text-sm font-extrabold tracking-tight text-emerald-950 sm:text-base">PP. Al-Muhajirin</span>
+          <span class="block text-[11px] font-medium text-emerald-700">Jl. Dr. Setia Budi, Pegagan, Palimanan, Cirebon</span>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-1 md:flex text-sm font-semibold text-slate-700">
+        <a href="#beranda" class="rounded-xl px-3 py-2 hover:bg-emerald-50 hover:text-emerald-900">Beranda</a>
+        <a href="#berita" class="rounded-xl px-3 py-2 hover:bg-emerald-50 hover:text-emerald-900">Berita</a>
+        <a href="#program" class="rounded-xl px-3 py-2 hover:bg-emerald-50 hover:text-emerald-900">Pendidikan</a>
+        <a href="#jadwal" class="rounded-xl px-3 py-2 hover:bg-emerald-50 hover:text-emerald-900">Jadwal</a>
+        <a href="#ppdb" class="rounded-xl px-3 py-2 hover:bg-emerald-50 hover:text-emerald-900">PPDB</a>
+        <a href="#syahriah" class="admin-only hidden rounded-xl bg-emerald-900 px-3.5 py-2 text-amber-200 hover:bg-emerald-800">Buku Syahriah</a>
+        <button type="button" id="admin-toggle-nav" onclick="toggleAdminAuth()" class="rounded-xl border border-amber-500/50 bg-amber-50 px-3.5 py-2 text-emerald-950 hover:bg-amber-100">
+          Admin / Pengurus
+        </button>
+        <a href="#kontak" class="rounded-xl px-3 py-2 hover:bg-emerald-50 hover:text-emerald-900">Kontak</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="admin-toggle-mobile-btn" onclick="toggleAdminAuth()" class="rounded-xl border border-amber-500/50 bg-amber-50 px-3 py-2 text-xs font-bold text-emerald-950 hover:bg-amber-100 md:hidden">
+          Pengurus
+        </button>
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="rounded-xl border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 md:hidden" aria-label="Buka menu">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden border-t border-slate-100 bg-white px-4 py-3 md:hidden">
+      <div class="flex flex-col gap-1 text-sm font-semibold text-slate-700">
+        <a href="#beranda" onclick="toggleMobileMenu()" class="rounded-xl px-3 py-2 hover:bg-emerald-50">Beranda</a>
+        <a href="#berita" onclick="toggleMobileMenu()" class="rounded-xl px-3 py-2 hover:bg-emerald-50">Berita &amp; Pengumuman</a>
+        <a href="#program" onclick="toggleMobileMenu()" class="rounded-xl px-3 py-2 hover:bg-emerald-50">Program Pendidikan</a>
+        <a href="#jadwal" onclick="toggleMobileMenu()" class="rounded-xl px-3 py-2 hover:bg-emerald-50">Kegiatan &amp; Jadwal Harian</a>
+        <a href="#ppdb" onclick="toggleMobileMenu()" class="rounded-xl px-3 py-2 hover:bg-emerald-50">Formulir PPDB</a>
+        <a href="#syahriah" onclick="toggleMobileMenu()" class="admin-only hidden rounded-xl px-3 py-2 text-emerald-900 bg-emerald-50">Buku Syahriah &amp; Keuangan</a>
+        <button type="button" onclick="toggleMobileMenu(); toggleAdminAuth();" class="rounded-xl px-3 py-2 text-left text-amber-900 bg-amber-50">Login / Keluar Pengurus</button>
+        <a href="#kontak" onclick="toggleMobileMenu()" class="rounded-xl px-3 py-2 hover:bg-emerald-50">Lokasi &amp; Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Mode Pengurus Aktif -->
+  <div id="admin-banner" class="admin-only hidden border-b border-amber-400/50 bg-amber-100 text-emerald-950 no-print">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs font-semibold sm:px-6">
+      <span>Mode <strong>Admin / Pengurus / Ustadz</strong> aktif — Akses penuh ke Buku Syahriah, Rekap, PPDB, dan Pengeluaran.</span>
+      <button type="button" onclick="logoutAdmin()" class="rounded-lg bg-emerald-950 px-3 py-1 text-amber-200 hover:bg-emerald-800">Keluar ke Mode Pengunjung</button>
+    </div>
+  </div>
+
+  <!-- 1. BERANDA / HERO -->
+  <section id="beranda" class="islamic-pattern relative overflow-hidden text-white">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-24">
+      <div class="space-y-6 lg:col-span-7">
+        <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-emerald-950/60 px-4 py-1.5 text-xs font-semibold text-amber-200">
+          <span>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</span>
+          <span class="text-amber-400">•</span>
+          <span>Tahun Ajaran <span id="hero-edition-label">1447 H (2026–2027)</span></span>
+        </div>
+        <h1 class="text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+          Pondok Pesantren <span class="text-amber-300">Al-Muhajirin</span>
+        </h1>
+        <p class="font-arabic text-xl text-amber-200/95">الْمَعْهَدُ السَّلَفِيُّ الْمُهَاجِرِيْنَ</p>
+        <p class="max-w-2xl text-base leading-relaxed text-emerald-100 sm:text-lg">
+          Lembaga pendidikan Islam salafiyah-modern di <strong>Jl. Dr. Setia Budi RT.004 RW.004, Pegagan, Palimanan, Kab. Cirebon, Jawa Barat 45161</strong> yang memadukan <strong>SMP IT Al-Muhajirin Palimanan</strong>, pendidikan formal malam, pengajian kitab bandongan, serta administrasi keuangan santri yang tertib.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#ppdb" class="rounded-2xl bg-amber-400 px-6 py-3.5 text-sm font-bold text-emerald-950 shadow-lg shadow-amber-950/30 transition hover:bg-amber-300">
+            Daftar Santri Baru (PPDB)
+          </a>
+          <a href="#syahriah" class="admin-only hidden rounded-2xl border border-emerald-300/40 bg-emerald-900/70 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-800">
+            Buka Buku Syahriah
+          </a>
+          <button type="button" onclick="openAdminLoginModal()" class="visitor-only rounded-2xl border border-emerald-300/40 bg-emerald-900/70 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-800">
+            Login Admin / Ustadz
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl border border-amber-300/30 bg-emerald-950/75 p-6 shadow-2xl backdrop-blur">
+          <div class="mb-4 flex items-center gap-3 border-b border-emerald-800 pb-3">
+            <div class="h-14 w-14 shrink-0 rounded-2xl bg-emerald-950 p-1 ring-1 ring-amber-400/50" aria-label="Logo PP. Al-Muhajirin">
+              <svg viewBox="0 0 100 112" class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 3 L88 18 L92 62 C88 86 70 100 50 109 C30 100 12 86 8 62 L12 18 Z" fill="#009e49" stroke="#facc15" stroke-width="4"/>
+                <text x="50" y="29" text-anchor="middle" fill="#ffffff" font-size="7.5" font-family="Amiri, serif" font-weight="700">المعهد السلفي المهاجرين</text>
+                <circle cx="50" cy="54" r="22" fill="#0095d9" stroke="#ffffff" stroke-width="2"/>
+                <path d="M35 45 L46 42 L46 62 L35 60 Z" fill="#1e293b"/>
+                <path d="M35 49 L46 47" stroke="#facc15" stroke-width="2"/>
+                <path d="M52 46 Q59 38 66 46 L66 61 L52 61 Z" fill="#ffffff"/>
+                <path d="M40 58 L50 53 L60 58 L50 66 Z" fill="#facc15"/>
+                <path d="M18 76 L82 76 L77 88 L23 88 Z" fill="#facc15" stroke="#064e3b" stroke-width="1"/>
+                <text x="50" y="84.5" text-anchor="middle" fill="#064e3b" font-size="6.8" font-weight="800" font-family="Inter, sans-serif">PP. AL-MUHAJIRIN</text>
+                <text x="50" y="96.5" text-anchor="middle" fill="#ffffff" font-size="6.5" font-weight="700" font-family="Inter, sans-serif">PEGAGAN</text>
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <span class="block text-xs font-bold uppercase tracking-wider text-amber-300">Kartu Profil Pesantren</span>
+              <span class="block truncate text-xs text-emerald-200">RT.004 RW.004, Pegagan • Kode Pos 45161</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-emerald-900/70 p-4 ring-1 ring-emerald-700/60">
+              <p class="text-xs text-emerald-200">Total Santri Terdata</p>
+              <p id="stat-santri" class="mt-1 text-2xl font-extrabold text-white">0</p>
+            </div>
+            <div class="rounded-2xl bg-emerald-900/70 p-4 ring-1 ring-emerald-700/60">
+              <p class="text-xs text-emerald-200">Arsip Pendaftar PPDB</p>
+              <p id="stat-ppdb" class="mt-1 text-2xl font-extrabold text-amber-300">0</p>
+            </div>
+            <div class="admin-only hidden col-span-2 rounded-2xl bg-emerald-900/70 p-4 ring-1 ring-emerald-700/60">
+              <p class="text-xs text-emerald-200">Total Pemasukan Edisi Aktif</p>
+              <p id="stat-pemasukan" class="mt-1 text-2xl font-extrabold text-emerald-300">Rp 0</p>
+            </div>
+          </div>
+          <p class="admin-only hidden mt-4 text-xs text-emerald-300/90">
+            Kunci penyimpanan lokal: <code class="rounded bg-emerald-900 px-1.5 py-0.5 text-amber-200">bukuSyahriahH</code>. Kompatibel untuk cadangan &amp; pemulihan JSON.
+          </p>
+          <p class="visitor-only mt-4 text-xs text-emerald-200/90">
+            Informasi publik &amp; pendaftaran santri baru tersedia untuk wali santri. Untuk administrasi keuangan, silakan masuk melalui <strong>Login Pengurus</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BERITA & PENGUMUMAN (Gaya Portal Pesantren) -->
+  <section id="berita" class="border-b border-emerald-900/10 bg-white py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b-2 border-emerald-900 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Warta Al-Muhajirin</span>
+          <h2 class="text-2xl font-extrabold text-emerald-950">Berita &amp; Pengumuman Terbaru</h2>
+        </div>
+        <a href="#ppdb" class="text-xs font-bold text-emerald-800 hover:underline">Lihat Info PPDB &rarr;</a>
+      </div>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-12">
+        <!-- Berita Utama -->
+        <article class="group overflow-hidden rounded-3xl border border-slate-200 bg-emerald-950 text-white shadow-sm lg:col-span-7">
+          <div class="islamic-pattern flex h-full flex-col justify-between p-7 sm:p-9">
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+              <span class="rounded-full bg-amber-400 px-3 py-1 text-emerald-950">UTAMA</span>
+              <span class="text-emerald-200">Pendidikan • Tahun Ajaran 1447 H</span>
+            </div>
+            <div class="mt-8 space-y-3">
+              <h3 class="text-2xl font-extrabold leading-snug text-white sm:text-3xl">
+                Penerimaan Santri Baru SMP IT Al-Muhajirin Palimanan &amp; Pondok Pesantren Tahun Ajaran 1447 H
+              </h3>
+              <p class="text-sm leading-relaxed text-emerald-100/90">
+                Pendaftaran santri baru telah dibuka dengan integrasi KBM formal SMP IT (07.00–12.15 WIB), KBM formal malam (20.00–22.00 WIB), pengajian kitab bandongan ba'da Zuhur, serta shorof &amp; bandongan ba'da Ashar.
+              </p>
+              <a href="#ppdb" class="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-emerald-950 hover:bg-amber-300">
+                Daftar Sekarang
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Daftar Pengumuman Samping -->
+        <div class="flex flex-col justify-between gap-4 lg:col-span-5">
+          <article class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:border-emerald-300 hover:bg-emerald-50/40">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Pengajian</span>
+            <h4 class="mt-1 text-base font-extrabold text-emerald-950">Jadwal Pengajian Kitab Bandongan &amp; Shorof</h4>
+            <p class="mt-1 text-xs text-slate-600">Dilaksanakan rutin ba'da Zuhur (Bandongan) dan ba'da Ashar (Shorof &amp; Bandongan) di Masjid Pondok.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:border-emerald-300 hover:bg-emerald-50/40">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Administrasi</span>
+            <h4 class="mt-1 text-base font-extrabold text-emerald-950">Digitalisasi Buku Syahriah &amp; Kwitansi Online</h4>
+            <p class="mt-1 text-xs text-slate-600">Pengurus dan wali santri dapat memantau rekap 12 bulan Hijriah serta mencetak kwitansi resmi berkop surat.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:border-emerald-300 hover:bg-emerald-50/40">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Akademik</span>
+            <h4 class="mt-1 text-base font-extrabold text-emerald-950">KBM Formal Malam Pukul 20.00 – 22.00 WIB</h4>
+            <p class="mt-1 text-xs text-slate-600">Seluruh santri wajib hadir tepat waktu di kelas untuk pendalaman ilmu syar'i dan pembinaan asrama.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM PENDIDIKAN -->
+  <section id="program" class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Kurikulum Terpadu</span>
+      <h2 class="mt-2 text-2xl font-extrabold text-emerald-950 sm:text-3xl">Program Pendidikan Pesantren</h2>
+      <p class="mt-2 text-sm text-slate-600 sm:text-base">
+        Membekali santri dengan penguasaan ilmu agama, hafalan, serta ijazah formal jenjang Tsanawiyah dan Aliyah.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <article class="rounded-3xl border border-emerald-900/10 bg-white p-7 shadow-sm transition hover:shadow-md">
+        <div class="flex items-center justify-between">
+          <span class="rounded-2xl bg-emerald-900 px-3.5 py-1.5 text-xs font-bold text-amber-300">KBM Formal 07.00 – 12.15 WIB</span>
+          <span class="font-arabic text-xl text-emerald-800">المدرسة</span>
+        </div>
+        <h3 class="mt-4 text-xl font-extrabold text-emerald-950">SMP IT Al-Muhajirin Palimanan</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Pendidikan formal jenjang menengah pertama berbasis Islam terpadu dengan jam belajar efektif pukul <strong>07.00 – 12.15 WIB</strong>, mengintegrasikan kurikulum nasional, tahfidz, dan adab pesantren.
+        </p>
+      </article>
+
+      <article class="rounded-3xl border border-emerald-900/10 bg-white p-7 shadow-sm transition hover:shadow-md">
+        <div class="flex items-center justify-between">
+          <span class="rounded-2xl bg-amber-100 px-3.5 py-1.5 text-xs font-bold text-emerald-950 ring-1 ring-amber-400/50">KBM Formal 20.00 – 22.00 WIB</span>
+          <span class="font-arabic text-xl text-emerald-800">الليلية</span>
+        </div>
+        <h3 class="mt-4 text-xl font-extrabold text-emerald-950">Madrasah / Pendidikan Formal Malam</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Kegiatan belajar mengajar formal malam pukul <strong>20.00 – 22.00 WIB</strong> untuk pendalaman ilmu syar'i, muthala'ah, dan pembinaan akademik santri asrama.
+        </p>
+      </article>
+
+      <article class="rounded-3xl border border-emerald-900/10 bg-white p-7 shadow-sm transition hover:shadow-md">
+        <div class="flex items-center justify-between">
+          <span class="rounded-2xl bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-900 ring-1 ring-emerald-700/20">Ba'da Zuhur</span>
+          <span class="font-arabic text-xl text-emerald-800">بندونغن</span>
+        </div>
+        <h3 class="mt-4 text-xl font-extrabold text-emerald-950">Pengajian Kitab Bandongan</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Kajian kitab kuning berjamaah setelah shalat Zuhur bersama asatidz dengan metode bandongan, makna pesantren, dan syarah kontekstual.
+        </p>
+      </article>
+
+      <article class="rounded-3xl border border-emerald-900/10 bg-white p-7 shadow-sm transition hover:shadow-md">
+        <div class="flex items-center justify-between">
+          <span class="rounded-2xl bg-amber-50 px-3.5 py-1.5 text-xs font-bold text-emerald-950 ring-1 ring-amber-400/40">Ba'da Ashar</span>
+          <span class="font-arabic text-xl text-emerald-800">الصرف</span>
+        </div>
+        <h3 class="mt-4 text-xl font-extrabold text-emerald-950">Pengajian Shorof &amp; Bandongan</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Pembinaan tashrif, wazan, dan analisis perubahan kata Arab (shorof) dilanjutkan pengajian kitab bandongan setiap ba'da Ashar.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- KEGIATAN SANTRI & JADWAL HARIAN -->
+  <section id="jadwal" class="border-y border-emerald-900/10 bg-emerald-50/60 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Ritme Kehidupan</span>
+          <h2 class="text-2xl font-extrabold text-emerald-950 sm:text-3xl">Kegiatan Santri &amp; Jadwal Harian</h2>
+          <p class="text-sm leading-relaxed text-slate-600">
+            Disiplin waktu menjadi ruh pendidikan di Pondok Pesantren Al-Muhajirin. Setiap santri mengikuti rangkaian ibadah, sekolah formal, mengaji, dan pengembangan diri.
+          </p>
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-emerald-900/10">
+              <p class="text-xs font-semibold text-emerald-700">Ekstrakurikuler</p>
+              <p class="mt-1 text-sm font-bold text-slate-900">Hadrah, Kaligrafi, Pencak Silat &amp; Pramuka</p>
+            </div>
+            <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-emerald-900/10">
+              <p class="text-xs font-semibold text-emerald-700">Program Unggulan</p>
+              <p class="mt-1 text-sm font-bold text-slate-900">Sorogan Kitab, Tahfidz &amp; Khitobah</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="overflow-hidden rounded-3xl border border-emerald-900/10 bg-white shadow-sm">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-emerald-950 text-amber-200">
+                <tr>
+                  <th class="px-5 py-3.5 font-semibold">Waktu</th>
+                  <th class="px-5 py-3.5 font-semibold">Kegiatan Santri</th>
+                  <th class="hidden px-5 py-3.5 font-semibold sm:table-cell">Lokasi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="px-5 py-3 font-bold text-emerald-900">04.00 – 05.30</td><td class="px-5 py-3">Qiyamul Lail, Shubuh Berjamaah &amp; Ngaji Al-Qur'an</td><td class="hidden px-5 py-3 text-slate-500 sm:table-cell">Masjid Pondok</td></tr>
+                <tr><td class="px-5 py-3 font-bold text-emerald-900">07.00 – 12.15</td><td class="px-5 py-3">KBM Formal <strong>SMP IT Al-Muhajirin Palimanan</strong></td><td class="hidden px-5 py-3 text-slate-500 sm:table-cell">Gedung SMP IT</td></tr>
+                <tr><td class="px-5 py-3 font-bold text-emerald-900">12.15 – 14.00</td><td class="px-5 py-3">Dzuhur Berjamaah &amp; <strong>Pengajian Kitab Bandongan</strong> (ba'da Zuhur)</td><td class="hidden px-5 py-3 text-slate-500 sm:table-cell">Masjid / Aula</td></tr>
+                <tr><td class="px-5 py-3 font-bold text-emerald-900">15.15 – 17.15</td><td class="px-5 py-3">Ashar Berjamaah &amp; <strong>Pengajian Shorof &amp; Bandongan</strong> (ba'da Ashar)</td><td class="hidden px-5 py-3 text-slate-500 sm:table-cell">Masjid Pondok</td></tr>
+                <tr><td class="px-5 py-3 font-bold text-emerald-900">18.00 – 19.45</td><td class="px-5 py-3">Maghrib, Ratib, Isya &amp; Makan Malam</td><td class="hidden px-5 py-3 text-slate-500 sm:table-cell">Masjid / Asrama</td></tr>
+                <tr><td class="px-5 py-3 font-bold text-emerald-900">20.00 – 22.00</td><td class="px-5 py-3"><strong>KBM Formal Malam</strong> &amp; Pembinaan Asrama</td><td class="hidden px-5 py-3 text-slate-500 sm:table-cell">Kelas / Asrama</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FORMULIR PENDAFTARAN SANTRI BARU (PPDB) -->
+  <section id="ppdb" class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-5 space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="h-14 w-14 shrink-0 rounded-2xl bg-emerald-950 p-1 ring-1 ring-emerald-900/20" aria-label="Logo PPDB Al-Muhajirin">
+            <svg viewBox="0 0 100 112" class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+              <path d="M50 3 L88 18 L92 62 C88 86 70 100 50 109 C30 100 12 86 8 62 L12 18 Z" fill="#009e49" stroke="#facc15" stroke-width="4"/>
+              <text x="50" y="29" text-anchor="middle" fill="#ffffff" font-size="7.5" font-family="Amiri, serif" font-weight="700">المعهد السلفي المهاجرين</text>
+              <circle cx="50" cy="54" r="22" fill="#0095d9" stroke="#ffffff" stroke-width="2"/>
+              <path d="M35 45 L46 42 L46 62 L35 60 Z" fill="#1e293b"/>
+              <path d="M35 49 L46 47" stroke="#facc15" stroke-width="2"/>
+              <path d="M52 46 Q59 38 66 46 L66 61 L52 61 Z" fill="#ffffff"/>
+              <path d="M40 58 L50 53 L60 58 L50 66 Z" fill="#facc15"/>
+              <path d="M18 76 L82 76 L77 88 L23 88 Z" fill="#facc15" stroke="#064e3b" stroke-width="1"/>
+              <text x="50" y="84.5" text-anchor="middle" fill="#064e3b" font-size="6.8" font-weight="800" font-family="Inter, sans-serif">PP. AL-MUHAJIRIN</text>
+              <text x="50" y="96.5" text-anchor="middle" fill="#ffffff" font-size="6.5" font-weight="700" font-family="Inter, sans-serif">PEGAGAN</text>
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Penerimaan Santri Baru</span>
+            <h2 class="text-2xl font-extrabold text-emerald-950">Formulir PPDB</h2>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed text-slate-600">
+          Daftarkan calon santri baru secara langsung. Data tersimpan otomatis ke arsip PPDB lokal dan dapat langsung diaktifkan ke dalam Buku Syahriah.
+        </p>
+      </div>
+
+      <form id="ppdb-form" onsubmit="handlePpdbSubmit(event)" class="lg:col-span-7 grid gap-4 rounded-3xl border border-emerald-900/10 bg-white p-6 shadow-sm sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-slate-700">Nama Lengkap Santri</label>
+          <input name="nama" type="text" required placeholder="Contoh: Ahmad Fauzan" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700">Jenis Kelamin</label>
+          <select name="jk" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700">Jenjang / Kelas</label>
+          <select name="kelas" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+            <option>SMP IT Al-Muhajirin VII</option>
+            <option>SMP IT Al-Muhajirin VIII</option>
+            <option>SMP IT Al-Muhajirin IX</option>
+            <option>Tsanawiyah I</option>
+            <option>Tsanawiyah II</option>
+            <option>Tsanawiyah III</option>
+            <option>Aliyah I</option>
+            <option>Aliyah II</option>
+            <option>Aliyah III</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700">Nama Orang Tua / Wali</label>
+          <input name="wali" type="text" required placeholder="Nama wali" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700">No. HP / WhatsApp</label>
+          <input name="hp" type="tel" placeholder="08xxxxxxxxxx" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-slate-700">Alamat Lengkap</label>
+          <input name="alamat" type="text" placeholder="Desa / Kecamatan / Kabupaten" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+        </div>
+        <label class="sm:col-span-2 flex items-center gap-2 text-xs font-semibold text-slate-700">
+          <input name="autoActivate" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-emerald-800" />
+          Langsung aktifkan ke daftar santri Buku Syahriah
+        </label>
+        <div class="sm:col-span-2 flex justify-end">
+          <button type="submit" class="rounded-2xl bg-emerald-900 px-6 py-3 text-sm font-bold text-amber-200 hover:bg-emerald-800">
+            Simpan Pendaftaran PPDB
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. BUKU SYAHRIAH & KEUANGAN (KHUSUS ADMIN / PENGURUS / USTADZ) -->
+  <section id="syahriah" class="admin-only hidden border-t border-emerald-900/10 bg-slate-100/70 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Administrasi Keuangan</span>
+          <h2 class="mt-1 text-2xl font-extrabold text-emerald-950 sm:text-3xl">Buku Syahriah &amp; Keuangan</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="openReportModal()" class="rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-emerald-950 hover:bg-amber-300">Cetak Laporan</button>
+          <button type="button" onclick="exportRekapCsv()" class="rounded-xl border border-emerald-800/20 bg-white px-4 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-50">Ekspor CSV</button>
+          <button type="button" onclick="exportBackupJson()" class="rounded-xl border border-emerald-800/20 bg-white px-4 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-50">Cadangan JSON</button>
+          <label class="cursor-pointer rounded-xl border border-emerald-800/20 bg-white px-4 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-50">
+            Pulihkan JSON
+            <input type="file" accept="application/json" onchange="importBackupJson(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Tab Navigasi Modul -->
+      <div class="mt-6 flex flex-wrap gap-2">
+        <button type="button" data-tab="syahriah" onclick="switchWorkspaceTab('syahriah')" class="ws-tab rounded-xl bg-emerald-900 px-4 py-2.5 text-xs font-bold text-amber-200">Pembayaran</button>
+        <button type="button" data-tab="rekap" onclick="switchWorkspaceTab('rekap')" class="ws-tab rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-emerald-50">Rekap Hijriah</button>
+        <button type="button" data-tab="santri" onclick="switchWorkspaceTab('santri')" class="ws-tab rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-emerald-50">Santri &amp; PPDB</button>
+        <button type="button" data-tab="pengeluaran" onclick="switchWorkspaceTab('pengeluaran')" class="ws-tab rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-emerald-50">Pengeluaran &amp; TTD</button>
+        <button type="button" data-tab="pengaturan" onclick="switchWorkspaceTab('pengaturan')" class="ws-tab rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-emerald-50">Pengaturan Edisi</button>
+      </div>
+
+      <!-- Panel Pembayaran -->
+      <div id="panel-syahriah" class="ws-panel mt-6 grid gap-6 lg:grid-cols-12">
+        <form onsubmit="handlePaymentSubmit(event)" class="lg:col-span-4 space-y-3 rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-sm">
+          <h3 class="text-sm font-extrabold text-emerald-950">Catat Pembayaran (<span id="tx-edition-label">1447 H</span>)</h3>
+          <div>
+            <label class="block text-xs font-bold text-slate-700">Pilih Santri</label>
+            <select id="pay-santri" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700">Jenis</label>
+              <select id="pay-jenis" onchange="syncPaymentAmount()" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                <option value="Syahriah">Syahriah</option>
+                <option value="Daftar Ulang">Daftar Ulang</option>
+                <option value="Dana Pengembangan">Dana Pengembangan</option>
+                <option value="Kitab">Kitab</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700">Bulan Hijriah</label>
+              <select id="pay-bulan" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700">Nominal (Rp)</label>
+              <input id="pay-nominal" type="number" min="0" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700">Tanggal</label>
+              <input id="pay-tanggal" type="date" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700">Catatan</label>
+            <input id="pay-catatan" type="text" placeholder="Opsional" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <button type="submit" class="w-full rounded-2xl bg-emerald-900 py-2.5 text-sm font-bold text-amber-200 hover:bg-emerald-800">Simpan &amp; Cetak Kwitansi</button>
+        </form>
+
+        <div class="lg:col-span-8 rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-sm">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-emerald-950">Riwayat Pembayaran</h3>
+            <input id="tx-search" type="search" oninput="renderPaymentsTable()" placeholder="Cari santri / no. nota..." class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:w-60" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-emerald-950 text-amber-200">
+                <tr>
+                  <th class="px-3 py-2.5">No. Nota</th>
+                  <th class="px-3 py-2.5">Santri</th>
+                  <th class="px-3 py-2.5">Keterangan</th>
+                  <th class="px-3 py-2.5 text-right">Nominal</th>
+                  <th class="px-3 py-2.5 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="payments-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Rekap Hijriah -->
+      <div id="panel-rekap" class="ws-panel mt-6 hidden rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-sm">
+        <h3 class="mb-3 text-sm font-extrabold text-emerald-950">Rekap Syahriah 12 Bulan Hijriah</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead><tr id="rekap-thead-row" class="bg-emerald-950 text-amber-200"></tr></thead>
+            <tbody id="rekap-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Panel Santri & PPDB -->
+      <div id="panel-santri" class="ws-panel mt-6 hidden grid gap-6 lg:grid-cols-2">
+        <div class="rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-sm">
+          <h3 class="text-sm font-extrabold text-emerald-950">Daftar Santri Aktif</h3>
+          <form onsubmit="handleQuickSantriAdd(event)" class="mt-3 flex flex-wrap gap-2">
+            <input id="quick-nama" type="text" required placeholder="Nama santri baru" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            <select id="quick-kelas" class="rounded-xl border border-slate-300 px-3 py-2 text-xs">
+              <option>SMP IT Al-Muhajirin VII</option>
+              <option>Tsanawiyah I</option>
+              <option>Aliyah I</option>
+            </select>
+            <button type="submit" class="rounded-xl bg-emerald-900 px-4 py-2 text-xs font-bold text-amber-200 hover:bg-emerald-800">Tambah</button>
+          </form>
+          <div id="santri-list" class="mt-3 divide-y divide-slate-100 text-sm"></div>
+        </div>
+        <div class="rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-sm">
+          <h3 class="text-sm font-extrabold text-emerald-950">Arsip Pendaftar PPDB</h3>
+          <div id="ppdb-list" class="mt-3 divide-y divide-slate-100 text-sm"></div>
+        </div>
+      </div>
+
+      <!-- Panel Pengeluaran & TTD -->
+      <div id="panel-pengeluaran" class="ws-panel mt-6 hidden grid gap-6 lg:grid-cols-2">
+        <div class="rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-sm">
+          <h3 class="text-sm font-extrabold text-emerald-950">Pengeluaran Rutin Pondok</h3>
+          <form onsubmit="handleExpenseSubmit(event)" class="mt-3 grid gap-2 sm:grid-cols-3">
+            <select id="exp-kategori" class="rounded-xl border border-slate-300 px-3 py-2 text-xs">
+              <option>Gaji Guru</option>
+              <option>Listrik</option>
+              <option>PAM</option>
+              <option>Wifi</option>
+              <option>Operasional</option>
+            </select>
+            <input id="exp-nominal" type="number" min="0" required placeholder="Nominal (Rp)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            <input id="exp-ket" type="text" placeholder="Keterangan" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            <button type="submit" class="sm:col-span-3 rounded-xl bg-emerald-900 py-2 text-xs font-bold text-amber-200 hover:bg-emerald-800">Catat Pengeluaran</button>
+          </form>
+          <div id="expense-list" class="mt-3 divide-y divide-slate-100 text-sm"></div>
+        </div>
+        <div class="rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-sm">
+          <h3 class="text-sm font-extrabold text-emerald-950">Tanda Tangan Digital Pengurus</h3>
+          <p class="mt-1 text-xs text-slate-500">Tanda tangan ini otomatis tampil pada kwitansi dan laporan cetak.</p>
+          <canvas id="sig-canvas" class="mt-3 h-40 w-full rounded-2xl border border-dashed border-slate-300 bg-slate-50 touch-none"></canvas>
+          <div class="mt-3 flex gap-2">
+            <button type="button" onclick="saveSignature()" class="rounded-xl bg-emerald-900 px-4 py-2 text-xs font-bold text-amber-200 hover:bg-emerald-800">Simpan TTD</button>
+            <button type="button" onclick="clearSignature()" class="rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100">Hapus</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Pengaturan Edisi -->
+      <div id="panel-pengaturan" class="ws-panel mt-6 hidden rounded-3xl border border-emerald-900/10 bg-white p-6 shadow-sm">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700">Edisi Tahun Ajaran Hijriah</label>
+            <select id="cfg-edition" onchange="updateEditionConfig()" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+              <option value="1447">1447 H (2026–2027 M)</option>
+              <option value="1448">1448 H (2027–2028 M)</option>
+              <option value="1449">1449 H (2028–2029 M)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700">Tarif Syahriah Bulanan (Rp)</label>
+            <input id="cfg-syahriah" type="number" min="0" step="5000" onchange="updateEditionConfig()" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700">Biaya Daftar Ulang (Rp)</label>
+            <input id="cfg-daftar-ulang" type="number" min="0" step="5000" onchange="updateEditionConfig()" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700">Dana Pengembangan Pesantren (Rp)</label>
+            <input id="cfg-pengembangan" type="number" min="0" step="10000" onchange="updateEditionConfig()" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOKASI & KONTAK -->
+  <footer id="kontak" class="bg-emerald-950 text-emerald-100">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
+      <div class="flex items-start gap-3">
+        <div class="h-12 w-12 shrink-0 rounded-xl bg-emerald-900 p-0.5 ring-1 ring-amber-400/40" aria-label="Logo Pondok Pesantren Al-Muhajirin">
+          <svg viewBox="0 0 100 112" class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 3 L88 18 L92 62 C88 86 70 100 50 109 C30 100 12 86 8 62 L12 18 Z" fill="#009e49" stroke="#facc15" stroke-width="4"/>
+            <text x="50" y="29" text-anchor="middle" fill="#ffffff" font-size="7.5" font-family="Amiri, serif" font-weight="700">المعهد السلفي المهاجرين</text>
+            <circle cx="50" cy="54" r="22" fill="#0095d9" stroke="#ffffff" stroke-width="2"/>
+            <path d="M35 45 L46 42 L46 62 L35 60 Z" fill="#1e293b"/>
+            <path d="M35 49 L46 47" stroke="#facc15" stroke-width="2"/>
+            <path d="M52 46 Q59 38 66 46 L66 61 L52 61 Z" fill="#ffffff"/>
+            <path d="M40 58 L50 53 L60 58 L50 66 Z" fill="#facc15"/>
+            <path d="M18 76 L82 76 L77 88 L23 88 Z" fill="#facc15" stroke="#064e3b" stroke-width="1"/>
+            <text x="50" y="84.5" text-anchor="middle" fill="#064e3b" font-size="6.8" font-weight="800" font-family="Inter, sans-serif">PP. AL-MUHAJIRIN</text>
+            <text x="50" y="96.5" text-anchor="middle" fill="#ffffff" font-size="6.5" font-weight="700" font-family="Inter, sans-serif">PEGAGAN</text>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-amber-300">Pondok Pesantren Al-Muhajirin</h3>
+          <p class="mt-1 text-sm leading-relaxed text-emerald-200/90">
+            Jl. Dr. Setia Budi RT.004 RW.004, Pegagan, Palimanan, Kab. Cirebon, Jawa Barat, Kode Pos 45161.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-end md:col-span-2 md:justify-end">
+        <p class="text-xs text-emerald-300/80">© <span id="year-now"></span> Pondok Pesantren Al-Muhajirin — Pegagan, Palimanan, Cirebon.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- Modal Kwitansi & Laporan Cetak -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-3xl bg-white p-6 shadow-2xl">
+      <div class="flex items-start justify-between border-b border-dashed border-slate-300 pb-4">
+        <div class="w-full pr-3">
+          <div class="flex items-center gap-4 rounded-xl border-b-4 border-emerald-700 bg-white p-3">
+            <div class="h-16 w-16 shrink-0" aria-label="Logo Kop Surat">
+              <svg viewBox="0 0 100 112" class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 3 L88 18 L92 62 C88 86 70 100 50 109 C30 100 12 86 8 62 L12 18 Z" fill="#009e49" stroke="#facc15" stroke-width="4"/>
+                <text x="50" y="29" text-anchor="middle" fill="#ffffff" font-size="7.5" font-family="Amiri, serif" font-weight="700">المعهد السلفي المهاجرين</text>
+                <circle cx="50" cy="54" r="22" fill="#0095d9" stroke="#ffffff" stroke-width="2"/>
+                <path d="M35 45 L46 42 L46 62 L35 60 Z" fill="#1e293b"/>
+                <path d="M35 49 L46 47" stroke="#facc15" stroke-width="2"/>
+                <path d="M52 46 Q59 38 66 46 L66 61 L52 61 Z" fill="#ffffff"/>
+                <path d="M40 58 L50 53 L60 58 L50 66 Z" fill="#facc15"/>
+                <path d="M18 76 L82 76 L77 88 L23 88 Z" fill="#facc15" stroke="#064e3b" stroke-width="1"/>
+                <text x="50" y="84.5" text-anchor="middle" fill="#064e3b" font-size="6.8" font-weight="800" font-family="Inter, sans-serif">PP. AL-MUHAJIRIN</text>
+                <text x="50" y="96.5" text-anchor="middle" fill="#ffffff" font-size="6.5" font-weight="700" font-family="Inter, sans-serif">PEGAGAN</text>
+              </svg>
+            </div>
+            <div class="flex-1 text-center">
+              <p class="font-arabic text-xl font-bold text-emerald-800">الْمَعْهَدُ السَّلَفِيُّ الْمُهَاجِرِيْنَ</p>
+              <div class="mt-0.5 rounded-full bg-emerald-700 px-4 py-1 text-sm font-extrabold tracking-wide text-white sm:text-base">
+                PONDOK PESANTREN AL-MUHAJIRIN
+              </div>
+              <p class="mt-1 text-[11px] font-medium text-slate-600">
+                Jl. Dr. Setia Budi RT.004 RW.004 Pegagan Palimanan Kab. Cirebon Jawa Barat Kode Pos 45161
+              </p>
+            </div>
+          </div>
+          <p id="receipt-doc-title" class="mt-2 text-xs font-bold uppercase tracking-wider text-emerald-800">Kwitansi Resmi Pesantren</p>
+        </div>
+        <button type="button" onclick="closeReceiptModal()" class="rounded-xl border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100 no-print">Tutup</button>
+      </div>
+      <div id="receipt-body" class="my-4 space-y-2 text-sm text-slate-700"></div>
+      <div id="receipt-sig-box" class="mt-4 flex justify-end"></div>
+      <div class="flex justify-end gap-2 border-t border-slate-200 pt-4 no-print">
+        <button type="button" onclick="window.print()" class="rounded-xl bg-emerald-900 px-4 py-2 text-xs font-bold text-amber-200 hover:bg-emerald-800">Cetak / Simpan PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Login Admin / Pengurus / Ustadz -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm no-print">
+    <div class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl">
+      <div class="flex items-start justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="text-base font-extrabold text-emerald-950">Login Pengurus / Ustadz</h3>
+          <p class="text-xs text-slate-500">Masukkan PIN untuk membuka Buku Syahriah &amp; Keuangan.</p>
+        </div>
+        <button type="button" onclick="closeAdminLoginModal()" class="rounded-lg border border-slate-200 px-2 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100">Tutup</button>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="mt-4 space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700">PIN Pengurus</label>
+          <input id="admin-pin-input" type="password" inputmode="numeric" required placeholder="Default: 1234" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+        </div>
+        <p class="text-[11px] text-slate-500">PIN awal default: <strong>1234</strong></p>
+        <button type="submit" class="w-full rounded-2xl bg-emerald-900 py-2.5 text-sm font-bold text-amber-200 hover:bg-emerald-800">Masuk Mode Pengurus</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Kunci penyimpanan kompatibel dengan berkas Buku_Syahriah_Santri
+    const STORAGE_KEY = 'bukuSyahriahH';
+    const ADMIN_SESSION_KEY = 'almuhajirinAdminMode';
+    const DEFAULT_ADMIN_PIN = '1234';
+    let isAdminMode = localStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+    const HIJRI_MONTHS = [
+      'Muharram', 'Safar', "Rabi'ul Awal", "Rabi'ul Akhir",
+      'Jumadil Awal', 'Jumadil Akhir', 'Rajab', "Sya'ban",
+      'Ramadhan', 'Syawal', "Dzulqa'dah", 'Dzulhijjah'
+    ];
+
+    const DEFAULT_STATE = {
+      activeEdition: '1447',
+      editions: {
+        '1447': { label: '1447 H (2026–2027 M)', syahriah: 150000, daftarUlang: 250000, pengembangan: 500000 },
+        '1448': { label: '1448 H (2027–2028 M)', syahriah: 165000, daftarUlang: 275000, pengembangan: 550000 },
+        '1449': { label: '1449 H (2028–2029 M)', syahriah: 180000, daftarUlang: 300000, pengembangan: 600000 },
+      },
+      santri: [
+        { id: 'S-01', nama: 'Muhammad Rizki', kelas: 'SMP IT Al-Muhajirin VII', wali: 'H. Saeful', hp: '08122334455', alamat: 'Jl. Dr. Setia Budi, Pegagan' },
+        { id: 'S-02', nama: 'Aisyah Zahra', kelas: 'Aliyah I', wali: 'Ibu Aminah', hp: '08567788990', alamat: 'Palimanan, Cirebon' },
+      ],
+      ppdb: [],
+      payments: [
+        { id: 'KW-1447-001', edition: '1447', santriId: 'S-01', santriNama: 'Muhammad Rizki', jenis: 'Syahriah', bulan: 'Muharram', nominal: 150000, tanggal: '2026-06-15', catatan: 'Lunas awal tahun' },
+      ],
+      expenses: [
+        { id: 'EXP-1', edition: '1447', kategori: 'Gaji Guru', nominal: 1500000, keterangan: 'Honor asatidz bulanan' },
+        { id: 'EXP-2', edition: '1447', kategori: 'Listrik', nominal: 450000, keterangan: 'Token & meteran asrama' },
+        { id: 'EXP-3', edition: '1447', kategori: 'PAM', nominal: 175000, keterangan: 'Air bersih pondok' },
+        { id: 'EXP-4', edition: '1447', kategori: 'Wifi', nominal: 250000, keterangan: 'Internet sekretariat & SMP IT' },
+      ],
+      signatureDataUrl: '',
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const initial = structuredClone(DEFAULT_STATE);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+          return initial;
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          editions: { ...structuredClone(DEFAULT_STATE.editions), ...(parsed.editions || {}) },
+          santri: Array.isArray(parsed.santri) ? parsed.santri : structuredClone(DEFAULT_STATE.santri),
+          ppdb: Array.isArray(parsed.ppdb) ? parsed.ppdb : [],
+          payments: Array.isArray(parsed.payments) ? parsed.payments : [],
+        };
+      } catch (err) {
+        console.error('Gagal memuat localStorage:', err);
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        renderAll();
+      } catch (err) {
+        showToast('Gagal menyimpan ke localStorage: ' + err.message);
+      }
+    }
+
+    function formatRupiah(num) {
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(num) || 0);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function applyRoleView() {
+      document.querySelectorAll('.admin-only').forEach((el) => {
+        el.classList.toggle('hidden', !isAdminMode);
+      });
+      document.querySelectorAll('.visitor-only').forEach((el) => {
+        el.classList.toggle('hidden', isAdminMode);
+      });
+      const topBtn = document.getElementById('admin-toggle-top');
+      if (topBtn) topBtn.textContent = isAdminMode ? 'Keluar Pengurus' : 'Login Pengurus';
+      const navBtn = document.getElementById('admin-toggle-nav');
+      if (navBtn) navBtn.textContent = isAdminMode ? 'Keluar Admin' : 'Admin / Pengurus';
+      const mobBtn = document.getElementById('admin-toggle-mobile-btn');
+      if (mobBtn) mobBtn.textContent = isAdminMode ? 'Keluar' : 'Pengurus';
+    }
+
+    function openAdminLoginModal() {
+      const modal = document.getElementById('admin-login-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      const input = document.getElementById('admin-pin-input');
+      if (input) {
+        input.value = '';
+        setTimeout(() => input.focus(), 50);
+      }
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById('admin-login-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pin = (document.getElementById('admin-pin-input').value || '').trim();
+      const savedPin = state.adminPin || DEFAULT_ADMIN_PIN;
+      if (pin !== savedPin) {
+        showToast('PIN Pengurus salah. Gunakan PIN default: 1234');
+        return;
+      }
+      isAdminMode = true;
+      localStorage.setItem(ADMIN_SESSION_KEY, 'true');
+      closeAdminLoginModal();
+      applyRoleView();
+      initSignatureCanvas();
+      showToast('Berhasil masuk ke Mode Admin / Pengurus / Ustadz.');
+      const sec = document.getElementById('syahriah');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function logoutAdmin() {
+      isAdminMode = false;
+      localStorage.setItem(ADMIN_SESSION_KEY, 'false');
+      applyRoleView();
+      showToast('Kembali ke tampilan Pengunjung.');
+    }
+
+    function toggleAdminAuth() {
+      if (isAdminMode) logoutAdmin();
+      else openAdminLoginModal();
+    }
+
+    function switchWorkspaceTab(tab) {
+      document.querySelectorAll('.ws-tab').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'ws-tab rounded-xl bg-emerald-900 px-4 py-2.5 text-xs font-bold text-amber-200'
+          : 'ws-tab rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-emerald-50';
+      });
+      document.querySelectorAll('.ws-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== 'panel-' + tab);
+      });
+    }
+
+    function getActiveEditionConfig() {
+      return state.editions[state.activeEdition] || state.editions['1447'];
+    }
+
+    function syncPaymentAmount() {
+      const jenis = document.getElementById('pay-jenis').value;
+      const cfg = getActiveEditionConfig();
+      const input = document.getElementById('pay-nominal');
+      if (jenis === 'Syahriah') input.value = cfg.syahriah;
+      else if (jenis === 'Daftar Ulang') input.value = cfg.daftarUlang;
+      else if (jenis === 'Dana Pengembangan') input.value = cfg.pengembangan;
+    }
+
+    function handlePpdbSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const entry = {
+        id: 'PPDB-' + Date.now().toString().slice(-6),
+        tanggalDaftar: new Date().toISOString().slice(0, 10),
+        nama: String(fd.get('nama')).trim(),
+        jk: String(fd.get('jk')),
+        kelas: String(fd.get('kelas')),
+        wali: String(fd.get('wali')).trim(),
+        hp: String(fd.get('hp') || '').trim(),
+        alamat: String(fd.get('alamat') || '').trim(),
+        status: 'Terdaftar',
+      };
+      state.ppdb.unshift(entry);
+
+      if (fd.get('autoActivate')) {
+        activatePpdbEntry(entry.id, true);
+        return;
+      }
+      saveState();
+      e.target.reset();
+      showToast('Pendaftaran PPDB tersimpan ke arsip lokal.');
+    }
+
+    function activatePpdbEntry(ppdbId, silent = false) {
+      const idx = state.ppdb.findIndex((p) => p.id === ppdbId);
+      if (idx === -1) return;
+      const p = state.ppdb[idx];
+      state.santri.push({
+        id: 'S-' + Date.now().toString().slice(-5),
+        nama: p.nama,
+        kelas: p.kelas,
+        wali: p.wali,
+        hp: p.hp,
+        alamat: p.alamat,
+      });
+      state.ppdb[idx].status = 'Aktif di Syahriah';
+      saveState();
+      if (!silent) showToast(`${p.nama} resmi masuk daftar santri aktif.`);
+      else {
+        document.getElementById('ppdb-form').reset();
+        showToast(`PPDB tersimpan & ${p.nama} aktif di Buku Syahriah.`);
+      }
+    }
+
+    function handleQuickSantriAdd(e) {
+      e.preventDefault();
+      const nama = document.getElementById('quick-nama').value.trim();
+      const kelas = document.getElementById('quick-kelas').value;
+      if (!nama) return;
+      state.santri.push({ id: 'S-' + Date.now().toString().slice(-5), nama, kelas, wali: '-', hp: '-', alamat: 'Pegagan, Palimanan' });
+      document.getElementById('quick-nama').value = '';
+      saveState();
+      showToast('Santri baru ditambahkan.');
+    }
+
+    function handlePaymentSubmit(e) {
+      e.preventDefault();
+      const santriId = document.getElementById('pay-santri').value;
+      const santri = state.santri.find((s) => s.id === santriId);
+      if (!santri) return showToast('Pilih santri terlebih dahulu.');
+
+      const ed = state.activeEdition;
+      const count = state.payments.filter((p) => p.edition === ed).length + 1;
+      const payment = {
+        id: `KW-${ed}-${String(count).padStart(3, '0')}`,
+        edition: ed,
+        santriId: santri.id,
+        santriNama: santri.nama,
+        jenis: document.getElementById('pay-jenis').value,
+        bulan: document.getElementById('pay-bulan').value,
+        nominal: Number(document.getElementById('pay-nominal').value),
+        tanggal: document.getElementById('pay-tanggal').value,
+        catatan: document.getElementById('pay-catatan').value.trim(),
+      };
+      state.payments.unshift(payment);
+      saveState();
+      document.getElementById('pay-catatan').value = '';
+      openReceiptModal(payment.id);
+      showToast('Pembayaran tercatat & kwitansi siap dicetak.');
+    }
+
+    function deletePayment(id) {
+      state.payments = state.payments.filter((p) => p.id !== id);
+      saveState();
+      showToast('Nota pembayaran dibatalkan.');
+    }
+
+    function openReceiptModal(id) {
+      const p = state.payments.find((item) => item.id === id);
+      if (!p) return;
+      document.getElementById('receipt-doc-title').textContent = 'Kwitansi Resmi Pesantren';
+      document.getElementById('receipt-body').innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-500">No. Kwitansi</span><span class="font-bold text-slate-900">${p.id}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Edisi</span><span class="font-semibold">${p.edition} H</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Nama Santri</span><span class="font-bold text-emerald-950">${p.santriNama}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Pembayaran</span><span>${p.jenis} (${p.bulan})</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Tanggal</span><span>${p.tanggal}</span></div>
+        <div class="mt-3 flex items-center justify-between rounded-2xl bg-emerald-50 px-4 py-3">
+          <span class="font-bold text-emerald-900">Jumlah Diterima</span>
+          <span class="text-lg font-extrabold text-emerald-950">${formatRupiah(p.nominal)}</span>
+        </div>
+        ${p.catatan ? `<p class="text-xs text-slate-500">Catatan: ${p.catatan}</p>` : ''}
+      `;
+      renderReceiptSignature();
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openReportModal() {
+      const ed = state.activeEdition;
+      const income = state.payments.filter((p) => p.edition === ed).reduce((a, b) => a + (Number(b.nominal) || 0), 0);
+      const expense = (state.expenses || []).filter((e) => e.edition === ed).reduce((a, b) => a + (Number(b.nominal) || 0), 0);
+      document.getElementById('receipt-doc-title').textContent = `Laporan Keuangan Edisi ${ed} H`;
+      document.getElementById('receipt-body').innerHTML = `
+        <div class="flex justify-between"><span>Total Pemasukan</span><strong class="text-emerald-900">${formatRupiah(income)}</strong></div>
+        <div class="flex justify-between"><span>Total Pengeluaran Rutin</span><strong class="text-rose-700">${formatRupiah(expense)}</strong></div>
+        <div class="flex justify-between border-t pt-2"><span>Saldo Bersih</span><strong class="text-emerald-950">${formatRupiah(income - expense)}</strong></div>
+      `;
+      renderReceiptSignature();
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderReceiptSignature() {
+      const box = document.getElementById('receipt-sig-box');
+      box.innerHTML = state.signatureDataUrl
+        ? `<div class="text-center"><img src="${state.signatureDataUrl}" alt="TTD Pengurus" class="mx-auto h-16 object-contain" /><p class="border-t border-slate-400 px-4 pt-1 text-xs font-semibold">Bendahara / Pengurus</p></div>`
+        : '<p class="text-xs italic text-slate-400">TTD digital belum disimpan</p>';
+    }
+
+    function handleExpenseSubmit(e) {
+      e.preventDefault();
+      state.expenses.unshift({
+        id: 'EXP-' + Date.now().toString().slice(-5),
+        edition: state.activeEdition,
+        kategori: document.getElementById('exp-kategori').value,
+        nominal: Number(document.getElementById('exp-nominal').value) || 0,
+        keterangan: document.getElementById('exp-ket').value.trim() || '-',
+      });
+      document.getElementById('exp-nominal').value = '';
+      document.getElementById('exp-ket').value = '';
+      saveState();
+      showToast('Pengeluaran rutin ditambahkan.');
+    }
+
+    function initSignatureCanvas() {
+      const canvas = document.getElementById('sig-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width));
+        canvas.height = Math.max(1, Math.floor(rect.height));
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#064e3b';
+        if (state.signatureDataUrl) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          img.src = state.signatureDataUrl;
+        }
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      let drawing = false;
+      const pos = (ev) => {
+        const r = canvas.getBoundingClientRect();
+        const pt = ev.touches ? ev.touches[0] : ev;
+        return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+      };
+      const start = (ev) => { ev.preventDefault(); drawing = true; const p = pos(ev); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      const move = (ev) => { if (!drawing) return; ev.preventDefault(); const p = pos(ev); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const stop = () => { drawing = false; };
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', stop);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', stop);
+    }
+
+    function saveSignature() {
+      const canvas = document.getElementById('sig-canvas');
+      state.signatureDataUrl = canvas.toDataURL('image/png');
+      saveState();
+      showToast('Tanda tangan digital pengurus tersimpan.');
+    }
+
+    function clearSignature() {
+      const canvas = document.getElementById('sig-canvas');
+      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+      state.signatureDataUrl = '';
+      saveState();
+      showToast('Tanda tangan dihapus.');
+    }
+
+    function renderExpenses() {
+      const el = document.getElementById('expense-list');
+      if (!el) return;
+      const list = (state.expenses || []).filter((e) => e.edition === state.activeEdition);
+      el.innerHTML = list.length
+        ? list.map((e) => `<div class="flex items-center justify-between py-2.5"><div><p class="font-bold text-slate-900">${e.kategori}</p><p class="text-xs text-slate-500">${e.keterangan}</p></div><span class="font-bold text-rose-700">${formatRupiah(e.nominal)}</span></div>`).join('')
+        : '<p class="py-4 text-xs text-slate-400">Belum ada pengeluaran pada edisi ini.</p>';
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateEditionConfig() {
+      const ed = document.getElementById('cfg-edition').value;
+      state.activeEdition = ed;
+      state.editions[ed] = {
+        ...state.editions[ed],
+        syahriah: Number(document.getElementById('cfg-syahriah').value) || 0,
+        daftarUlang: Number(document.getElementById('cfg-daftar-ulang').value) || 0,
+        pengembangan: Number(document.getElementById('cfg-pengembangan').value) || 0,
+      };
+      saveState();
+      syncPaymentAmount();
+      showToast(`Pengaturan edisi ${ed} H diperbarui.`);
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bukuSyahriahH-${state.activeEdition}H-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Cadangan JSON berhasil diunduh.');
+    }
+
+    function importBackupJson(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed || typeof parsed !== 'object') throw new Error('Format tidak valid');
+          state = {
+            ...structuredClone(DEFAULT_STATE),
+            ...parsed,
+            editions: { ...structuredClone(DEFAULT_STATE.editions), ...(parsed.editions || {}) },
+          };
+          saveState();
+          showToast('Cadangan JSON berhasil dipulihkan.');
+        } catch (err) {
+          showToast('Gagal memulihkan JSON: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function exportRekapCsv() {
+      const ed = state.activeEdition;
+      const header = ['Nama Santri', 'Kelas', ...HIJRI_MONTHS];
+      const rows = state.santri.map((s) => {
+        const months = HIJRI_MONTHS.map((m) =>
+          state.payments.some((p) => p.edition === ed && p.santriId === s.id && p.jenis === 'Syahriah' && p.bulan === m) ? 'LUNAS' : '-'
+        );
+        return [s.nama, s.kelas, ...months];
+      });
+      const csv = [header, ...rows].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rekap-syahriah-${ed}H.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Rekap CSV berhasil diunduh.');
+    }
+
+    function renderPaymentsTable() {
+      const ed = state.activeEdition;
+      const q = (document.getElementById('tx-search').value || '').toLowerCase();
+      const list = state.payments.filter(
+        (p) => p.edition === ed && (p.santriNama.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || p.jenis.toLowerCase().includes(q))
+      );
+      const tbody = document.getElementById('payments-tbody');
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="px-3 py-6 text-center text-slate-400">Belum ada transaksi pada edisi ini.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map((p) => `
+        <tr>
+          <td class="px-3 py-2.5 font-mono text-xs font-semibold text-emerald-900">${p.id}</td>
+          <td class="px-3 py-2.5 font-semibold text-slate-800">${p.santriNama}<span class="block text-[11px] font-normal text-slate-400">${p.tanggal}</span></td>
+          <td class="px-3 py-2.5 text-slate-600">${p.jenis} • ${p.bulan}</td>
+          <td class="px-3 py-2.5 text-right font-bold text-emerald-900">${formatRupiah(p.nominal)}</td>
+          <td class="px-3 py-2.5 text-center no-print">
+            <button type="button" onclick="openReceiptModal('${p.id}')" class="rounded-lg bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-800 hover:bg-emerald-100">Nota</button>
+            <button type="button" onclick="deletePayment('${p.id}')" class="ml-1 rounded-lg bg-rose-50 px-2 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100">Batal</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderRekapTable() {
+      const ed = state.activeEdition;
+      document.getElementById('rekap-thead-row').innerHTML =
+        `<th class="px-3 py-2.5 sticky left-0 bg-emerald-950">Santri</th>` +
+        HIJRI_MONTHS.map((m) => `<th class="px-2 py-2.5 text-center">${m.slice(0, 3)}</th>`).join('');
+
+      document.getElementById('rekap-tbody').innerHTML = state.santri.map((s) => {
+        const cells = HIJRI_MONTHS.map((m) => {
+          const paid = state.payments.some((p) => p.edition === ed && p.santriId === s.id && p.jenis === 'Syahriah' && p.bulan === m);
+          return `<td class="px-2 py-2 text-center font-bold ${paid ? 'text-emerald-700 bg-emerald-50/70' : 'text-slate-300'}">${paid ? '✓' : '•'}</td>`;
+        }).join('');
+        return `<tr><td class="px-3 py-2 font-semibold text-slate-800 sticky left-0 bg-white">${s.nama} <span class="text-[10px] text-slate-400">(${s.kelas})</span></td>${cells}</tr>`;
+      }).join('');
+    }
+
+    function renderSantriAndPpdb() {
+      document.getElementById('santri-list').innerHTML = state.santri.length
+        ? state.santri.map((s) => `<div class="flex items-center justify-between py-2.5"><div><p class="font-bold text-slate-900">${s.nama}</p><p class="text-xs text-slate-500">${s.kelas} • Wali: ${s.wali}</p></div><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">Aktif</span></div>`).join('')
+        : '<p class="py-4 text-xs text-slate-400">Belum ada santri aktif.</p>';
+
+      document.getElementById('ppdb-list').innerHTML = state.ppdb.length
+        ? state.ppdb.map((p) => `
+            <div class="flex items-center justify-between gap-2 py-2.5">
+              <div><p class="font-bold text-slate-900">${p.nama}</p><p class="text-xs text-slate-500">${p.kelas} • Wali: ${p.wali}</p></div>
+              ${p.status === 'Aktif di Syahriah'
+                ? '<span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">Sudah Aktif</span>'
+                : `<button type="button" onclick="activatePpdbEntry('${p.id}')" class="rounded-xl bg-emerald-900 px-3 py-1.5 text-xs font-bold text-amber-200 hover:bg-emerald-800">Aktifkan</button>`}
+            </div>
+          `).join('')
+        : '<p class="py-4 text-xs text-slate-400">Belum ada pendaftar PPDB.</p>';
+    }
+
+    function renderAll() {
+      const ed = state.activeEdition;
+      const cfg = getActiveEditionConfig();
+      const edPayments = state.payments.filter((p) => p.edition === ed);
+      const totalIncome = edPayments.reduce((sum, p) => sum + (Number(p.nominal) || 0), 0);
+
+      document.getElementById('hero-edition-label').textContent = cfg.label;
+      document.getElementById('tx-edition-label').textContent = `${ed} H`;
+      document.getElementById('stat-santri').textContent = String(state.santri.length);
+      document.getElementById('stat-ppdb').textContent = String(state.ppdb.length);
+      document.getElementById('stat-pemasukan').textContent = formatRupiah(totalIncome);
+
+      document.getElementById('pay-santri').innerHTML = state.santri
+        .map((s) => `<option value="${s.id}">${s.nama} — ${s.kelas}</option>`)
+        .join('');
+
+      document.getElementById('cfg-edition').value = ed;
+      document.getElementById('cfg-syahriah').value = cfg.syahriah;
+      document.getElementById('cfg-daftar-ulang').value = cfg.daftarUlang;
+      document.getElementById('cfg-pengembangan').value = cfg.pengembangan;
+
+      renderPaymentsTable();
+      renderRekapTable();
+      renderExpenses();
+      renderSantriAndPpdb();
+    }
+
+    // Inisialisasi awal
+    document.getElementById('pay-bulan').innerHTML = HIJRI_MONTHS.map((m) => `<option value="${m}">${m}</option>`).join('');
+    document.getElementById('pay-tanggal').value = new Date().toISOString().slice(0, 10);
+    const yearNowEl = document.getElementById('year-now');
+    if (yearNowEl) yearNowEl.textContent = String(new Date().getFullYear());
+    syncPaymentAmount();
+    applyRoleView();
+    if (isAdminMode) initSignatureCanvas();
+    renderAll();
+  </script>
+</body>
+</html>
